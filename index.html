@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Dashboard</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/themes.css">
+</head>
+<body class="theme-light">
+    <header class="dashboard-header">
+        <div class="header-content">
+            <h1>Personal Dashboard</h1>
+            <div class="header-controls">
+                <div class="time-display" id="timeDisplay">
+                    <span class="time" id="time">--:-- --</span>
+                    <span class="date" id="date">-- --, ----</span>
+                </div>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+        <div class="dashboard-grid">
+            <!-- Weather Widget -->
+            <section class="widget weather-widget" aria-labelledby="weather-title">
+                <h2 id="weather-title">Weather</h2>
+                <div class="weather-content" id="weatherContent">
+                    <div class="weather-loading">Loading weather...</div>
+                </div>
+            </section>
+
+            <!-- Todo List Widget -->
+            <section class="widget todo-widget" aria-labelledby="todo-title">
+                <h2 id="todo-title">Todo List</h2>
+                <div class="todo-content">
+                    <div class="todo-input-container">
+                        <input 
+                            type="text" 
+                            id="todoInput" 
+                            placeholder="Add a new task..."
+                            aria-label="New todo task"
+                        >
+                        <button id="addTodoBtn" aria-label="Add todo">Add</button>
+                    </div>
+                    <div class="todo-stats">
+                        <span id="todoStats">0 total, 0 completed</span>
+                    </div>
+                    <ul class="todo-list" id="todoList" aria-label="Todo items">
+                        <!-- Todo items will be dynamically added here -->
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Quick Notes Widget -->
+            <section class="widget notes-widget" aria-labelledby="notes-title">
+                <h2 id="notes-title">Quick Notes</h2>
+                <div class="notes-content">
+                    <div class="notes-controls">
+                        <select id="notesDropdown" class="notes-dropdown">
+                            <option value="">Select a note...</option>
+                        </select>
+                        <button id="newNoteBtn" class="new-note-btn">New Note</button>
+                        <button id="deleteNoteBtn" class="delete-note-btn" disabled>Delete</button>
+                    </div>
+                    <textarea 
+                        id="notesTextarea" 
+                        placeholder="Write your notes here..."
+                        aria-label="Quick notes"
+                    ></textarea>
+                    <div class="notes-counter">
+                        <span id="notesCounter">0 characters</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="scripts/weather.js"></script>
+    <script src="scripts/todos.js"></script>
+    <script src="scripts/notes.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>

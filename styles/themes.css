@@ -1,0 +1,179 @@
+/* Theme Variables */
+:root {
+    /* Light theme (default) */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --header-bg: rgba(255, 255, 255, 0.95);
+    --widget-bg: #ffffff;
+    --item-bg: #f8f9fa;
+    --item-hover-bg: #e9ecef;
+    --input-bg: #ffffff;
+    --completed-bg: #e8f5e8;
+    
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --text-muted: #adb5bd;
+    
+    --border-color: #dee2e6;
+    --accent-color: #007bff;
+    --accent-hover: #0056b3;
+    --accent-color-alpha: rgba(0, 123, 255, 0.25);
+    
+    --button-bg: #f8f9fa;
+    --button-hover-bg: #e9ecef;
+    
+    --delete-bg: #f8d7da;
+    --delete-color: #721c24;
+    --delete-hover-bg: #f5c6cb;
+    
+    --error-color: #dc3545;
+    --error-bg: #f8d7da;
+    --error-border: #f5c6cb;
+    
+    --disabled-bg: #6c757d;
+    
+    --shadow-light: rgba(0, 0, 0, 0.1);
+    --shadow-medium: rgba(0, 0, 0, 0.15);
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #2d2d2d;
+    --header-bg: rgba(26, 26, 26, 0.95);
+    --widget-bg: #2d2d2d;
+    --item-bg: #3a3a3a;
+    --item-hover-bg: #4a4a4a;
+    --input-bg: #3a3a3a;
+    --completed-bg: #2d4a2d;
+    
+    --text-primary: #e9ecef;
+    --text-secondary: #adb5bd;
+    --text-muted: #6c757d;
+    
+    --border-color: #495057;
+    --accent-color: #0d6efd;
+    --accent-hover: #0b5ed7;
+    --accent-color-alpha: rgba(13, 110, 253, 0.25);
+    
+    --button-bg: #3a3a3a;
+    --button-hover-bg: #4a4a4a;
+    
+    --delete-bg: #4a2d2d;
+    --delete-color: #f8d7da;
+    --delete-hover-bg: #5a3a3a;
+    
+    --error-color: #f8d7da;
+    --error-bg: #4a2d2d;
+    --error-border: #5a3a3a;
+    
+    --disabled-bg: #6c757d;
+    
+    --shadow-light: rgba(0, 0, 0, 0.3);
+    --shadow-medium: rgba(0, 0, 0, 0.4);
+}
+
+/* Apply theme colors to body */
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+/* Theme transition classes */
+.theme-transition {
+    transition: background-color 0.3s ease, 
+                color 0.3s ease, 
+                border-color 0.3s ease, 
+                box-shadow 0.3s ease;
+}
+
+/* Theme toggle button states */
+.theme-toggle[data-theme="light"] .theme-icon {
+    content: "🌙";
+}
+
+.theme-toggle[data-theme="dark"] .theme-icon {
+    content: "☀️";
+}
+
+/* Prevent flash of unstyled content */
+body:not(.theme-loaded) {
+    visibility: hidden;
+}
+
+body.theme-loaded {
+    visibility: visible;
+}
+
+/* System preference detection */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        --bg-primary: #1a1a1a;
+        --bg-secondary: #2d2d2d;
+        --header-bg: rgba(26, 26, 26, 0.95);
+        --widget-bg: #2d2d2d;
+        --item-bg: #3a3a3a;
+        --item-hover-bg: #4a4a4a;
+        --input-bg: #3a3a3a;
+        --completed-bg: #2d4a2d;
+        
+        --text-primary: #e9ecef;
+        --text-secondary: #adb5bd;
+        --text-muted: #6c757d;
+        
+        --border-color: #495057;
+        --accent-color: #0d6efd;
+        --accent-hover: #0b5ed7;
+        --accent-color-alpha: rgba(13, 110, 253, 0.25);
+        
+        --button-bg: #3a3a3a;
+        --button-hover-bg: #4a4a4a;
+        
+        --delete-bg: #4a2d2d;
+        --delete-color: #f8d7da;
+        --delete-hover-bg: #5a3a3a;
+        
+        --error-color: #f8d7da;
+        --error-bg: #4a2d2d;
+        --error-border: #5a3a3a;
+        
+        --disabled-bg: #6c757d;
+        
+        --shadow-light: rgba(0, 0, 0, 0.3);
+        --shadow-medium: rgba(0, 0, 0, 0.4);
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    :root {
+        --border-color: #000000;
+        --accent-color: #0000ff;
+        --text-primary: #000000;
+        --text-secondary: #333333;
+    }
+    
+    [data-theme="dark"] {
+        --border-color: #ffffff;
+        --accent-color: #ffff00;
+        --text-primary: #ffffff;
+        --text-secondary: #cccccc;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .widget:hover {
+        transform: none;
+    }
+    
+    .theme-toggle:hover {
+        transform: none;
+    }
+}
